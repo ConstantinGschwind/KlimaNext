@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>KlimaNEXT – Inbound-Gesprächsleitfaden</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 16mm 13mm; }
+  :root {
+    --ink: #15191c;
+    --muted: #5d6870;
+    --line: #dfe4e7;
+    --red: #e3432d;
+    --red-soft: #fdecea;
+    --teal: #18788a;
+    --teal-soft: #e8f4f6;
+    --green: #1f8a4c;
+    --green-soft: #e8f5ed;
+    --paper: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.6pt; line-height: 1.42;
+  }
+  .page { max-width: 190mm; margin: 0 auto; }
+
+  /* Kopf */
+  header.hero {
+    background: var(--ink); color: #fff; border-radius: 6px;
+    padding: 16px 20px 15px; margin-bottom: 12px;
+  }
+  .kicker { font-size: 7.5pt; letter-spacing: .18em; text-transform: uppercase; color: #9aa6ad; font-weight: 600; }
+  .brand { font-size: 24pt; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin: 4px 0 2px; }
+  .brand span { color: var(--red); }
+  header.hero h1 { font-size: 12.5pt; margin: 0 0 4px; font-weight: 700; }
+  header.hero p { margin: 0; color: #c7ced2; font-size: 8.8pt; }
+
+  .goal {
+    border-left: 4px solid var(--red); background: #f3f5f6; border-radius: 0 6px 6px 0;
+    padding: 8px 12px; margin-bottom: 10px;
+  }
+  .goal b { display: block; font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+
+  /* Legende + Inhalt */
+  .legend { display: flex; gap: 14px; font-size: 8.2pt; color: var(--muted); margin: 0 0 8px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+  .toc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 10px; font-size: 8.4pt; margin-bottom: 14px;
+         border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
+  .toc .h { grid-column: 1 / -1; font-weight: 700; font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .toc span b { color: var(--red); font-variant-numeric: tabular-nums; margin-right: 4px; }
+
+  /* Teile */
+  h2.part { display: flex; align-items: baseline; gap: 8px; font-size: 14pt; margin: 16px 0 8px;
+            padding-bottom: 4px; border-bottom: 2px solid var(--ink); break-after: avoid; }
+  h2.part small { color: var(--red); font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+  /* Karten */
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px 10px; margin-bottom: 8px;
+          break-inside: avoid; page-break-inside: avoid; }
+  .card.obj { border-left: 4px solid var(--red); }
+  .card h3 { margin: 0 0 6px; font-size: 10.6pt; display: flex; gap: 8px; align-items: baseline; }
+  .card h3 .n { color: var(--red); font-size: 8.5pt; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .card .sub { color: var(--muted); font-size: 8.6pt; margin: -2px 0 6px; }
+
+  /* Sprechzeilen */
+  .v, .k { padding: 3px 0 3px 9px; margin: 4px 0; }
+  .v { border-left: 3px solid var(--red); }
+  .k { border-left: 3px solid var(--teal); color: var(--teal); font-style: italic; }
+  .lbl { display: block; font-size: 6.8pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-style: normal; }
+  .v .lbl { color: var(--red); }
+  .k .lbl { color: var(--teal); }
+
+  /* Verzweigungen: Kundenantworten nebeneinander */
+  .branch-intro { font-size: 7.4pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+                  color: var(--muted); margin: 8px 0 4px; }
+  .branches { display: grid; gap: 6px; grid-template-columns: repeat(var(--cols, 2), 1fr); }
+  .branch { border: 1px solid var(--line); border-radius: 5px; overflow: hidden; display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 0; }
+  .branches.seller .branch { grid-row: auto; }
+  .branch .if { background: var(--teal-soft); color: var(--teal); padding: 6px 8px; font-style: italic; font-weight: 600; font-size: 9pt; }
+  .branch .if .lbl { color: var(--teal); opacity: .85; margin-bottom: 1px; }
+  .branch .then { padding: 6px 8px 7px; border-top: 2px solid var(--red); flex: 1; }
+  .branch .then .lbl { color: var(--red); margin-bottom: 1px; }
+  .branch .then .goto { display: block; margin-top: 4px; font-size: 8pt; color: var(--muted); font-style: normal; }
+  .branches.seller .branch .if { background: var(--red-soft); color: var(--ink); font-style: normal; font-weight: 500; }
+  .branches.seller .branch .if .lbl { color: var(--red); }
+
+  /* Hinweise */
+  .note { border-radius: 5px; padding: 6px 10px; margin-top: 6px; font-size: 8.9pt; }
+  .note .lbl { margin-bottom: 1px; }
+  .note.warn { background: var(--red-soft); }
+  .note.warn .lbl { color: var(--red); }
+  .note.tip { background: var(--green-soft); }
+  .note.tip .lbl { color: var(--green); }
+
+  /* Spickzettel */
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
+  .step { display: grid; grid-template-columns: 22px 1fr; gap: 4px; border-bottom: 1px solid var(--line); padding: 4px 0 5px; break-inside: avoid; }
+  .step .n { color: var(--red); font-weight: 800; font-size: 8.5pt; font-variant-numeric: tabular-nums; padding-top: 1px; }
+  .step b { display: block; font-size: 7.2pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+  .kern { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 4px; }
+  .kern div { border: 1px solid var(--line); border-radius: 5px; padding: 6px 7px; font-size: 8.7pt; }
+  .kern div b { display: block; color: var(--red); font-size: 11pt; line-height: 1; margin-bottom: 3px; }
+
+  .golden { background: var(--ink); color: #e9edef; border-radius: 6px; padding: 12px 16px; margin-top: 10px; break-inside: avoid; }
+  .golden h3 { margin: 0 0 4px; font-size: 11.5pt; color: #fff; }
+  .golden .flow { font-family: "JetBrains Mono", Menlo, monospace; color: #ff6a55; font-weight: 700; font-size: 8.6pt; margin: 6px 0 8px; }
+  .golden .ex { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; border-left: 3px solid var(--red); padding-left: 10px; font-size: 8.8pt; }
+  .golden .ex .ku { color: #7cc7d6; font-style: italic; }
+  .golden .last { margin: 8px 0 0; font-weight: 700; color: #fff; }
+
+  footer { margin-top: 12px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 7.6pt; color: var(--muted);
+           display: flex; justify-content: space-between; }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <div class="kicker">Inbound Sales · Vertrieb</div>
+  <div class="brand">Klima<span>NEXT</span></div>
+  <h1>Gesprächsleitfaden für Interessenten mit vorliegendem Angebot</h1>
+  <p>Der Interessent hat sich selbst gemeldet und hat schon ein Angebot mit Preis. In diesem Gespräch klärst du offene Fragen und führst ihn zur Entscheidung.</p>
+</header>
+
+<div class="goal"><b>Ziel des Gesprächs</b>Den konkreten Bedarf verstehen, offene Fragen zum Angebot klären, Einwände erkennen und den Kunden zum nächsten konkreten Schritt führen.</div>
+
+<div class="legend">
+  <span><i style="background:var(--red)"></i>Das sagst du</span>
+  <span><i style="background:var(--teal)"></i>Das sagt der Kunde</span>
+  <span>Mehrere mögliche Kundenantworten stehen <b>nebeneinander</b>: Such die passende Spalte und lies darunter weiter.</span>
+</div>
+
+<div class="toc">
+  <div class="h">Inhalt</div>
+  <span><b>01</b>Eröffnung</span>
+  <span><b>02</b>Bedarf verstehen</span>
+  <span><b>03</b>Kaufmotivation</span>
+  <span><b>04</b>Das erhaltene Angebot</span>
+  <span><b>05</b>„Zu teuer“</span>
+  <span><b>06</b>„Muss nachdenken“</span>
+  <span><b>07</b>„Mit Partner sprechen“</span>
+  <span><b>08</b>„Infos nochmal schicken“</span>
+  <span><b>09</b>„Will noch nicht entscheiden“</span>
+  <span><b>10</b>„Brauche sie erst später“</span>
+  <span><b>11</b>„Ich bin Mieter“</span>
+  <span><b>12</b>„Ich bin in einer WEG“</span>
+  <span><b>13</b>„Angst vor der Montage“</span>
+  <span><b>14</b>„Was ist bei der Montage drin?“</span>
+  <span><b>15</b>„Ist der Preis fix?“</span>
+  <span><b>16</b>„Noch nicht bereit“</span>
+  <span><b>17–19</b>Abschluss</span>
+  <span><b>★</b>Spickzettel &amp; Kernfragen</span>
+</div>
+
+<h2 class="part"><small>Teil 1</small> Gesprächsführung</h2>
+
+<div class="card">
+  <h3><span class="n">01</span>Gesprächseröffnung</h3>
+  <div class="v"><span class="lbl">Du</span>„Guten Tag Herr/Frau [Name], hier ist [Name] von KlimaNEXT. Sie hatten sich vor kurzem über unsere Anzeige zum Thema Klimaanlage bei uns gemeldet und von uns bereits ein Angebot erhalten. Passt es gerade für zwei Minuten?“</div>
+  <div class="k"><span class="lbl">Kunde</span>„Ja.“</div>
+  <div class="v"><span class="lbl">Du</span>„Perfekt. Dann möchte ich gerne kurz mit Ihnen durchgehen, ob bei unserem Angebot noch Fragen offen sind und ob die angebotene Lösung grundsätzlich zu dem passt, was Sie sich vorgestellt haben. Dann können wir direkt schauen, wie wir am besten weiter vorgehen.“</div>
+</div>
+
+<div class="card">
+  <h3><span class="n">02</span>Bedarf noch einmal verstehen</h3>
+  <div class="sub">Auch wenn das Angebot schon erstellt ist: Bestätige den Bedarf noch einmal persönlich.</div>
+  <div class="v"><span class="lbl">Du fragst</span>„Was möchten Sie mit der Klimaanlage hauptsächlich klimatisieren?“</div>
+  <div class="branch-intro">Kunde antwortet …</div>
+  <div class="branches" style="--cols:3">
+    <div class="branch">
+      <div class="if"><span class="lbl">Kunde</span>„Das Schlafzimmer.“</div>
+      <div class="then"><span class="lbl">Du</span>„Verstanden. Und was ist für Sie dabei am wichtigsten – hauptsächlich eine angenehme Temperatur zum Schlafen, eine möglichst leise Anlage oder etwas anderes?“</div>
+    </div>
+    <div class="branch">
+      <div class="if"><span class="lbl">Kunde</span>„Mehrere Räume.“</div>
+      <div class="then"><span class="lbl">Du</span>„Okay. Und sollen die Räume gleichzeitig klimatisiert werden können oder ist das für Sie nicht unbedingt notwendig?“</div>
+    </div>
+    <div class="branch">
+      <div class="if"><span class="lbl">Kunde</span>„Das ganze Haus.“</div>
+      <div class="then"><span class="lbl">Du</span>„Verstanden. Dann ist natürlich wichtig, dass die Anlage auch entsprechend dimensioniert ist. Wie nutzen Sie die Räume hauptsächlich?“</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3><span class="n">03</span>Kaufmotivation</h3>
+  <div class="v"><span class="lbl">Du fragst</span>„Was ist für Sie aktuell der Hauptgrund, warum Sie eine Klimaanlage möchten?“</div>
+  <div class="branch-intro">Kunde antwortet …</div>
+  <div class="branches" style="--cols:4">
+    <div class="branch">
+      <div class="if"><span class="lbl">Kunde</span>„Es ist einfach zu heiß.“</div>
+      <div class="then"><span class="lbl">Du</span>„Verstehe. Welche Räume sind davon am stärksten betroffen?“</div>
+    </div>
+    <div class="branch">
+      <div class="if"><span class="lbl">Kunde</span>„Vor allem nachts.“</div>
+      <div class="then"><span class="lbl">Du</span>„Dann ist für Sie wahrscheinlich eine möglichst leise Lösung besonders wichtig. Ist die Lautstärke ein entscheidender Punkt für Sie?“</div>
+    </div>
+    <div class="branch">
+      <div class="if"><span class="lbl">Kunde</span>„Wir renovieren gerade.“</div>
+      <div class="then"><span class="lbl">Du</span>„Perfekt. Dann ist jetzt natürlich ein guter Zeitpunkt, weil sich die Installation direkt in die Renovierung integrieren lässt.“</div>
+    </div>
+    <div class="branch">
+      <div class="if"><span class="lbl">Kunde</span>„Ich möchte einfach eine vernünftige Klimaanlage.“</div>
+      <div class="then"><span class="lbl">Du</span>„Verstanden. Was ist für Sie bei einer ‚vernünftigen‘ Lösung besonders wichtig – Qualität, Energieverbrauch, Lautstärke, Optik oder eine unkomplizierte Installation?“</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3><span class="n">04</span>Das bereits erhaltene Angebot</h3>
+  <div class="v"><span class="lbl">Du</span>„Sie haben unser Angebot bereits vorliegen. Hatten Sie Gelegenheit, es sich in Ruhe anzuschauen?“</div>
+  <div class="k"><span class="lbl">Kunde</span>„Ja.“</div>
+  <div class="v"><span class="lbl">Du</span>„Perfekt. Was ist Ihnen dabei aufgefallen oder welche Fragen sind bei Ihnen noch offen?“</div>
+  <div class="k"><span class="lbl">Kunde</span>„Eigentlich keine.“</div>
+  <div class="v"><span class="lbl">Du</span>„Sehr gut. Dann würde mich nur noch interessieren: Wie ist Ihr Eindruck von unserem Angebot?“</div>
+  <div class="note warn"><span class="lbl">Wichtig</span>Mach eine Pause und lass den Kunden sprechen.</div>
+  <div class="branch-intro">Kunde antwortet …</div>
+  <div class="branches" style="--cols:2">
+    <div class="branch">
+      <div class="if"><span class="lbl">Kunde</span>„Ich finde den Preis etwas hoch.“</div>
+      <div class="then"><span class="lbl">Du</span>Nicht sofort rechtfertigen.<span class="goto">→ weiter mit 05 „Das ist mir zu teuer“</span></div>
+    </div>
+    <div class="branch">
+      <div class="if"><span class="lbl">Kunde</span>„Das Angebot ist gut.“</div>
+      <div class="then"><span class="lbl">Du</span>„Das freut mich. Gibt es aktuell noch etwas, das Sie von einer Entscheidung abhält?“<span class="goto">→ Einwand? Passende Karte 05–16 · Kein Einwand? → 17</span></div>
+    </div>
+  </div>
+</div>
+
+<h2 class="part"><small>Teil 2</small> Einwände</h2>
+
+<div class="card obj">
+  <h3><span class="n">05</span>„Das ist mir zu teuer.“</h3>
+  <div class="v"><span class="lbl">Du</span>„Verstehe. Ist es grundsätzlich das Budget, das Sie sich für die Klimaanlage gesetzt haben, oder haben Sie mit einem anderen Preis gerechnet?“</div>
+  <div class="v"><span class="lbl">Du</span>„Verstehe ich. Darf ich kurz fragen, was Sie sich preislich ungefähr vorgestellt hatten?“</div>
+  <div class="k"><span class="lbl">Kunde nennt Preis</span>„…“</div>
+  <div class="v"><span class="lbl">Du</span>„Okay, verstanden. Und wenn wir den Preis einmal außen vor lassen: Passt die angebotene Lösung grundsätzlich zu dem, was Sie suchen?“</div>
+  <div class="k"><span class="lbl">Kunde</span>„Ja.“</div>
+  <div class="v"><span class="lbl">Du</span>„Das ist schon einmal wichtig. Dann ist der Preis momentan der entscheidende Punkt. Wenn wir eine für Sie passende Lösung für Ihr Budget finden, wäre die Entscheidung für Sie grundsätzlich möglich?“</div>
+</div>
+
+<div class="card obj">
+  <h3><span class="n">06</span>„Ich muss darüber nachdenken.“</h3>
+  <div class="v"><span class="lbl">Du</span>„Natürlich. Darf ich Sie kurz fragen, worüber Sie noch nachdenken möchten?“</div>
+  <div class="branch-intro">Kunde antwortet …</div>
+  <div class="branches" style="--cols:3">
+    <div class="branch">
+      <div class="if"><span class="lbl">Kunde</span>„Über den Preis.“</div>
+      <div class="then"><span class="lbl">Du</span>„Verstehe. Wenn der Preis für Sie passen würde, wäre die Entscheidung grundsätzlich getroffen?“<span class="goto">→ siehe 05</span></div>
+    </div>
+    <div class="branch">
+      <div class="if"><span class="lbl">Kunde</span>„Ich bin mir bei der Anlage noch nicht sicher.“</div>
+      <div class="then"><span class="lbl">Du</span>„Was genau macht Sie unsicher? Die Leistung, die Größe, die Marke oder etwas anderes?“</div>
+    </div>
+    <div class="branch">
+      <div class="if"><span class="lbl">Kunde</span>„Ich möchte erstmal mit meiner Frau / meinem Mann sprechen.“</div>
+      <div class="then"><span class="lbl">Du</span>„Natürlich. Was ist für Ihren Partner bei der Entscheidung besonders wichtig?“<span class="goto">→ siehe 07</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card obj">
+  <h3><span class="n">07</span>„Ich muss mit meinem Partner sprechen.“</h3>
+  <div class="v"><span class="lbl">Du</span>„Natürlich. Das sollten Sie gemeinsam entscheiden.“</div>
+  <div class="v"><span class="lbl">Du</span>„Was wäre Ihrem Partner bei der Klimaanlage besonders wichtig – Preis, Optik, Lautstärke, Energieverbrauch oder die Installation?“</div>
+  <div class="v"><span class="lbl">Du</span>„Dann können wir genau diese Punkte noch einmal gemeinsam durchgehen.“</div>
+  <div class="note tip"><span class="lbl">Wenn möglich</span>„Wenn es für Sie einfacher ist, können wir den nächsten kurzen Termin auch so legen, dass Ihr Partner dabei sein kann.“</div>
+</div>
+
+<div class="card obj">
+  <h3><span class="n">08</span>„Schicken Sie mir die Informationen noch einmal.“</h3>
+  <div class="v"><span class="lbl">Du</span>„Sehr gerne. Was genau möchten Sie noch einmal haben – das Angebot selbst, die technischen Informationen oder die Details zur Montage?“</div>
+  <div class="v"><span class="lbl">Du</span>„Dann schicke ich Ihnen genau die Informationen, die noch fehlen.“</div>
+  <div class="branches" style="--cols:2; margin-top:6px">
+    <div class="note tip" style="margin:0"><span class="lbl">Unbedingt</span>„Wann darf ich mich dazu noch einmal bei Ihnen melden?“</div>
+    <div class="note warn" style="margin:0"><span class="lbl">Nicht</span>Nicht mit einem offenen „Melden Sie sich einfach“ aus dem Gespräch gehen.</div>
+  </div>
+</div>
+
+<div class="card obj">
+  <h3><span class="n">09</span>„Ich will noch nicht entscheiden.“</h3>
+  <div class="v"><span class="lbl">Du</span>„Kein Problem. Darf ich fragen, was Sie momentan noch zurückhält?“</div>
+  <div class="branch-intro">Kunde antwortet …</div>
+  <div class="branches" style="--cols:2">
+    <div class="branch">
+      <div class="if"><span class="lbl">Kunde</span>„Ich bin mir noch nicht sicher, ob ich überhaupt eine Klimaanlage brauche.“</div>
+      <div class="then"><span class="lbl">Du</span>„Verstehe. Was spricht für Sie momentan noch dagegen?“</div>
+    </div>
+    <div class="branch">
+      <div class="if"><span class="lbl">Kunde</span>„Ich möchte erst schauen, wie heiß es nächsten Sommer wird.“</div>
+      <div class="then"><span class="lbl">Du</span>„Verstanden. Dann wäre für mich interessant: Was müsste passieren, damit Sie sagen, jetzt möchte ich eine Klimaanlage?“<span class="goto">Zweck: So findest du den tatsächlichen Kaufzeitpunkt.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card obj">
+  <h3><span class="n">10</span>„Ich brauche die Klimaanlage erst später.“</h3>
+  <div class="k"><span class="lbl">Kunde</span>„Erst nächstes Jahr.“</div>
+  <div class="v"><span class="lbl">Du</span>„Kein Problem. Dann müssen Sie natürlich heute auch keine Entscheidung treffen. Möchten Sie trotzdem schon einmal alles vorbereitet haben, damit Sie wissen, welche Lösung für Sie passt und welches Budget Sie einplanen müssen?“</div>
+  <div class="k"><span class="lbl">Kunde</span>„Ja.“</div>
+  <div class="v"><span class="lbl">Du</span>„Perfekt. Dann halten wir den Kontakt und sprechen zum passenden Zeitpunkt noch einmal.“</div>
+</div>
+
+<div class="branches" style="--cols:2; gap:8px">
+  <div class="card obj" style="margin:0 0 8px">
+    <h3><span class="n">11</span>„Ich bin Mieter.“</h3>
+    <div class="v"><span class="lbl">Du</span>„Kein Problem. Wichtig ist nur, dass Sie vor der Installation die notwendige Zustimmung Ihres Vermieters einholen.“</div>
+    <div class="v"><span class="lbl">Du</span>„Wenn Sie möchten, können wir Ihnen die relevanten Informationen zu der geplanten Anlage geben, damit Sie diese mit Ihrem Vermieter besprechen können.“</div>
+  </div>
+  <div class="card obj" style="margin:0 0 8px">
+    <h3><span class="n">12</span>„Ich bin in einer WEG.“</h3>
+    <div class="v"><span class="lbl">Du</span>„Verstanden. Dann sollte vor der Installation natürlich geklärt werden, welche Zustimmung innerhalb der Eigentümergemeinschaft erforderlich ist.“</div>
+    <div class="v"><span class="lbl">Du</span>„Das bedeutet aber nicht, dass wir die Planung nicht schon vorbereiten können. Sie haben dann bereits die konkreten Informationen, die Sie für die Abstimmung benötigen.“</div>
+  </div>
+</div>
+
+<div class="card obj">
+  <h3><span class="n">13</span>„Ich habe Angst vor der Montage.“</h3>
+  <div class="k"><span class="lbl">Kunde</span>„Ich weiß nicht, wie aufwendig die Montage wird.“</div>
+  <div class="v"><span class="lbl">Du</span>„Das ist verständlich. Gerade deshalb ist es wichtig, dass die Installation professionell geplant und durchgeführt wird.“</div>
+  <div class="v"><span class="lbl">Du</span>„Sie müssen sich nicht selbst darum kümmern, welche Komponenten benötigt werden oder wie die Anlage technisch umgesetzt wird.“</div>
+  <div class="v"><span class="lbl">Du</span>„Gibt es bei Ihnen eine bestimmte bauliche Situation, wegen der Sie sich Sorgen machen?“</div>
+</div>
+
+<div class="branches" style="--cols:2; gap:8px">
+  <div class="card obj" style="margin:0 0 8px">
+    <h3><span class="n">14</span>„Was ist bei der Montage enthalten?“</h3>
+    <div class="v"><span class="lbl">Du</span>„Lassen Sie uns das anhand Ihres konkreten Angebots durchgehen. Dann sehen Sie genau, welche Leistungen bereits enthalten sind und ob es Punkte gibt, die wir vor der Umsetzung noch klären müssen.“</div>
+    <div class="note warn"><span class="lbl">Nicht</span>Keine Leistungen pauschal versprechen, die vom konkreten Angebot abhängen.</div>
+  </div>
+  <div class="card obj" style="margin:0 0 8px">
+    <h3><span class="n">15</span>„Ist der Preis fix?“</h3>
+    <div class="v"><span class="lbl">Du</span>„Ihr Angebot basiert auf den Angaben und den Voraussetzungen, die bei der Angebotserstellung berücksichtigt wurden.“</div>
+    <div class="v"><span class="lbl">Du</span>„Sollten sich vor Ort besondere Gegebenheiten oder zusätzliche Arbeiten ergeben, würde das natürlich entsprechend besprochen, bevor zusätzliche Kosten entstehen.“</div>
+    <div class="note warn"><span class="lbl">Wichtig</span>Immer transparent bleiben. Keine uneingeschränkte Preisgarantie versprechen, wenn sie nicht Teil des konkreten Angebots ist.</div>
+  </div>
+</div>
+
+<div class="card obj">
+  <h3><span class="n">16</span>„Ich bin noch nicht bereit.“</h3>
+  <div class="v"><span class="lbl">Du</span>„Völlig in Ordnung. Mir geht es auch nicht darum, Sie zu einer Entscheidung zu drängen. Ich möchte nur verstehen, was Ihnen für eine Entscheidung noch fehlt.“</div>
+  <div class="v"><span class="lbl">Du</span>„Was wäre für Sie der nächste sinnvolle Schritt?“</div>
+</div>
+
+<h2 class="part"><small>Teil 3</small> Abschluss</h2>
+
+<div class="card">
+  <h3><span class="n">17</span>Abschluss-Check</h3>
+  <div class="sub">Wenn der Kunde grundsätzlich positiv reagiert:</div>
+  <div class="v"><span class="lbl">Du</span>„Dann fasse ich noch einmal kurz zusammen: Sie möchten [X Räume] klimatisieren, unser Angebot liegt Ihnen bereits vor und grundsätzlich passt die angebotene Lösung zu Ihren Vorstellungen. Wenn wir jetzt noch den Punkt [Preis / Termin / offene Frage] klären, wäre die Umsetzung für Sie grundsätzlich interessant. Richtig?“</div>
+  <div class="k"><span class="lbl">Kunde</span>„Ja.“</div>
+  <div class="v"><span class="lbl">Du</span>„Perfekt. Dann würde ich vorschlagen, dass wir genau diesen Punkt jetzt noch klären und anschließend den nächsten Schritt festlegen.“</div>
+</div>
+
+<div class="card">
+  <h3><span class="n">18</span>Die wichtigste Abschlussfrage</h3>
+  <div class="sub">Wenn der Kunde noch zögert:</div>
+  <div class="v"><span class="lbl">Du</span>„Was müsste bei unserem Angebot noch geklärt oder verändert werden, damit Sie sagen: Ja, das machen wir mit KlimaNEXT?“</div>
+  <div class="v"><span class="lbl">Nach der Antwort</span>„Wenn wir genau diesen Punkt lösen können, spricht dann noch etwas gegen eine Entscheidung?“</div>
+</div>
+
+<div class="card">
+  <h3><span class="n">19</span>Konkreter Abschluss</h3>
+  <div class="sub">Wenn kein weiterer Einwand mehr da ist:</div>
+  <div class="v"><span class="lbl">Du</span>„Perfekt. Dann machen wir es konkret.“</div>
+  <div class="branch-intro">… und dann je nach Situation eins davon:</div>
+  <div class="branches seller" style="--cols:3">
+    <div class="branch"><div class="if"><span class="lbl">Termin</span>„Dann vereinbaren wir jetzt den nächsten Termin.“</div></div>
+    <div class="branch"><div class="if"><span class="lbl">Umsetzung</span>„Dann geben wir die Umsetzung entsprechend weiter.“</div></div>
+    <div class="branch"><div class="if"><span class="lbl">Auftrag</span>„Dann können wir den Auftrag jetzt gemeinsam fertig machen.“</div></div>
+  </div>
+  <div class="note warn"><span class="lbl">Regel</span>Immer mit einer konkreten Handlung abschließen.</div>
+</div>
+
+<h2 class="part pb"><small>Kurzform</small> Verkäufer-Spickzettel</h2>
+
+<div class="steps">
+  <div class="step"><span class="n">01</span><div><b>Anfrage</b>„Sie haben sich über unsere Anzeige gemeldet und bereits unser Angebot erhalten.“</div></div>
+  <div class="step"><span class="n">06</span><div><b>Einwand</b>„Was hält Sie momentan noch von einer Entscheidung ab?“</div></div>
+  <div class="step"><span class="n">02</span><div><b>Eindruck</b>„Wie ist Ihr Eindruck von unserem Angebot?“</div></div>
+  <div class="step"><span class="n">07</span><div><b>Konkretisieren</b>„Was genau macht Sie noch unsicher?“</div></div>
+  <div class="step"><span class="n">03</span><div><b>Bedarf</b>„Was möchten Sie hauptsächlich klimatisieren?“</div></div>
+  <div class="step"><span class="n">08</span><div><b>Lösung</b>Einwand gezielt beantworten.</div></div>
+  <div class="step"><span class="n">04</span><div><b>Motivation</b>„Warum möchten Sie gerade jetzt eine Klimaanlage?“</div></div>
+  <div class="step"><span class="n">09</span><div><b>Abschluss-Check</b>„Wenn wir diesen Punkt klären können, wäre die Umsetzung für Sie grundsätzlich interessant?“</div></div>
+  <div class="step"><span class="n">05</span><div><b>Entscheidung</b>„Was ist Ihnen bei der Entscheidung besonders wichtig?“</div></div>
+  <div class="step"><span class="n">10</span><div><b>Abschluss</b>„Perfekt. Dann machen wir den nächsten Schritt direkt.“</div></div>
+</div>
+
+<h2 class="part"><small>Kernfragen</small> Die 5 wichtigsten Fragen</h2>
+<div class="kern">
+  <div><b>①</b>„Wie ist Ihr Eindruck von unserem Angebot?“</div>
+  <div><b>②</b>„Was ist Ihnen bei der Entscheidung besonders wichtig?“</div>
+  <div><b>③</b>„Was hält Sie momentan noch von einer Entscheidung ab?“</div>
+  <div><b>④</b>„Was genau macht Sie dabei noch unsicher?“</div>
+  <div><b>⑤</b>„Wenn wir diesen Punkt klären können, wäre die Umsetzung für Sie grundsätzlich interessant?“</div>
+</div>
+
+<div class="golden">
+  <h3>Goldene Regel</h3>
+  Der Kunde hat schon Interesse gezeigt. Versuch deshalb nicht, ihn mit möglichst vielen Argumenten zu überzeugen.
+  <div class="flow">Zuhören → verstehen → konkretisieren → Einwand lösen → Abschluss fragen</div>
+  <div class="ex">
+    <span class="ku">Kunde: „Der Preis ist zu hoch.“</span><span>Du: „Verstehe. Was hatten Sie sich preislich ungefähr vorgestellt?“</span>
+    <span class="ku">Kunde: „Etwa 2.500 €.“</span><span>Du: „Okay. Wenn wir diesen Punkt lösen könnten, wäre unser Angebot von der Lösung her grundsätzlich das, was Sie suchen?“</span>
+    <span class="ku">Kunde: „Ja.“</span><span>Du: „Perfekt. Dann wissen wir genau, worüber wir sprechen müssen.“</span>
+  </div>
+  <p class="last">Nicht argumentieren, bevor du den tatsächlichen Grund kennst.</p>
+</div>
+
+<footer><span>KlimaNEXT · Inbound-Sales-Leitfaden · interne Version</span><span>Kundenantworten nebeneinander</span></footer>
+
+</div>
+</body>
+</html>
