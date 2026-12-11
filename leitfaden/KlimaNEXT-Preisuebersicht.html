@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>KlimaNEXT – Preisübersicht</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  :root {
+    --ink: #15191c; --muted: #5d6870; --line: #dfe4e7;
+    --red: #e3432d; --red-soft: #fdecea; --green: #1f8a4c; --gold-soft: #fff6df; --gold: #9a6b00;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--ink); font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+         font-size: 9.6pt; line-height: 1.38; }
+
+  .top { display: flex; justify-content: space-between; align-items: flex-end; background: var(--ink); color: #fff;
+         border-radius: 6px; padding: 10px 16px; margin-bottom: 11px; }
+  .brand { font-size: 19pt; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+  .brand span { color: var(--red); }
+  .top .t { font-size: 12pt; font-weight: 700; margin-top: 3px; }
+  .top .side { text-align: right; font-size: 8pt; color: #b9c2c7; }
+  .top .side b { display: block; color: #fff; font-size: 11pt; }
+
+  h2 { font-size: 10pt; margin: 0 0 5px; padding: 5px 9px; background: var(--ink); color: #fff; border-radius: 4px;
+       display: flex; justify-content: space-between; align-items: baseline; }
+  h2 small { font-weight: 500; color: #b9c2c7; font-size: 8pt; }
+  .box { break-inside: avoid; margin-bottom: 11px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { border-bottom: 1px solid var(--line); padding: 4.5px 7px; text-align: left; vertical-align: middle; }
+  th { font-size: 7.6pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; background: #f4f6f7; }
+  .num { text-align: right; }
+  td.price { font-weight: 800; font-size: 10.6pt; white-space: nowrap; }
+  td.prem { color: var(--green); }
+  td.sam { color: var(--muted); font-weight: 600; font-size: 9.8pt; }
+  tr.grp td { border-top: 2px solid var(--ink); }
+  td.rooms { font-weight: 800; }
+  td.rooms small { display: block; font-weight: 500; color: var(--muted); font-size: 7.8pt; }
+  .na { color: var(--muted); font-style: italic; font-size: 8.6pt; }
+
+  .tip { background: var(--gold-soft); border-left: 3px solid var(--gold); border-radius: 0 4px 4px 0; padding: 5px 9px; margin-top: 6px; font-size: 8.8pt; }
+  .tip b:first-child { color: var(--gold); }
+  .warn { background: var(--red-soft); border-left: 3px solid var(--red); border-radius: 0 4px 4px 0; padding: 5px 9px; margin-top: 6px; font-size: 8.8pt; }
+  .foot { font-size: 7.4pt; color: var(--muted); text-align: right; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div><div class="brand">Klima<span>NEXT</span></div><div class="t">Preisübersicht</div></div>
+  <div class="side">Alle Preise<b>inkl. Montage &amp; MwSt.</b></div>
+</div>
+
+<div class="grid2">
+  <div class="box">
+    <h2>KlimaNEXT (Eigenmarke) <small>günstigste Option</small></h2>
+    <table>
+      <tr><th>Modell</th><th>Für</th><th>Leistung</th><th class="num">Preis</th></tr>
+      <tr><td>iCool 900S</td><td>1 Raum</td><td>2,6 kW</td><td class="num price">2.199 €</td></tr>
+      <tr><td>iCool 1200S</td><td>1 Raum</td><td>3,4 kW</td><td class="num price">2.499 €</td></tr>
+      <tr><td>iCool 1800S</td><td>1 Raum</td><td>5,3 kW</td><td class="num price">3.099 €</td></tr>
+      <tr><td>iCool 1800X</td><td>2 Räume</td><td>2× 2,6 kW</td><td class="num price">4.199 €</td></tr>
+    </table>
+    <div class="tip"><b>Merke:</b> Alle KlimaNEXT-Preise enden auf <b>99</b>.</div>
+  </div>
+
+  <div class="box">
+    <h2>KlimaNEXT-Kombis <small>3 und 4 Räume</small></h2>
+    <table>
+      <tr><th>Räume</th><th>Kombination</th><th class="num">Preis</th></tr>
+      <tr><td rowspan="3"><b>3 Räume</b></td><td>Duo + 900S</td><td class="num price">6.398 €</td></tr>
+      <tr><td>Duo + 1200S</td><td class="num price">6.698 €</td></tr>
+      <tr><td>Duo + 1800S</td><td class="num price">7.298 €</td></tr>
+      <tr class="grp"><td><b>4 Räume</b></td><td>2× Duo</td><td class="num price">8.398 €</td></tr>
+    </table>
+    <div class="tip"><b>Rechnung:</b> Duo 4.199 € + passendes Single nach Größe des dritten Raums.</div>
+  </div>
+</div>
+
+<div class="box">
+  <h2>Bosch &amp; Samsung <small>Basis = 3200i / 5000M · Premium = 7000i / 7000M · Samsung ≈ Premium + 30 %</small></h2>
+  <table>
+    <tr><th>Räume</th><th>Raumgröße</th><th>Geräte</th><th class="num">Bosch Basis</th><th class="num">Bosch Premium 7000</th><th class="num">Samsung (ca.)</th></tr>
+    <tr class="grp"><td class="rooms" rowspan="3">1 Raum<small>Single</small></td><td>bis 35 m²</td><td>1× 2,6 kW</td><td class="num price">2.650 €</td><td class="num price prem">3.000 €</td><td class="num sam">3.900 €</td></tr>
+    <tr><td>35–60 m²</td><td>1× 3,6 kW</td><td class="num price">2.850 €</td><td class="num price prem">3.500 €</td><td class="num sam">4.550 €</td></tr>
+    <tr><td>60–110 m²</td><td>1× 5,0 kW</td><td class="num price">3.300 €</td><td class="num price prem">3.900 €</td><td class="num sam">5.070 €</td></tr>
+    <tr class="grp"><td class="rooms" rowspan="3">2 Räume<small>Duo</small></td><td>bis 35 m²</td><td>2× 2,6 kW</td><td class="num price">5.100 €</td><td class="num price prem">5.749 €</td><td class="num sam">7.470 €</td></tr>
+    <tr><td>35–60 m²</td><td>2× 3,6 kW</td><td class="num price">5.300 €</td><td class="num price prem">5.949 €</td><td class="num sam">7.730 €</td></tr>
+    <tr><td>60–110 m²</td><td>2× 5,0 kW</td><td colspan="3" class="num na">auf Anfrage (Technik) – kein Listenpreis</td></tr>
+    <tr class="grp"><td class="rooms" rowspan="3">3 Räume<small>Trio</small></td><td>bis 35 m²</td><td>3× 2,6 kW</td><td class="num price">7.350 €</td><td class="num price prem">8.000 €</td><td class="num sam">10.400 €</td></tr>
+    <tr><td>35–60 m²</td><td>3× 3,6 kW</td><td class="num price">7.550 €</td><td class="num price prem">8.200 €</td><td class="num sam">10.660 €</td></tr>
+    <tr><td>60–110 m²</td><td>3× 5,0 kW</td><td colspan="3" class="num na">auf Anfrage (Technik) – kein Listenpreis</td></tr>
+    <tr class="grp"><td class="rooms" rowspan="2">4 Räume<small>4er</small></td><td>bis 35 m²</td><td>4× 2,6 kW</td><td class="num price">9.650 €</td><td class="num price prem">11.498 €*</td><td class="num sam">14.950 €</td></tr>
+    <tr><td>35–60 m²</td><td>4× 3,6 kW</td><td class="num price">10.000 €</td><td class="num price prem">11.898 €*</td><td class="num sam">15.470 €</td></tr>
+  </table>
+  <div class="grid2">
+    <div class="tip"><b>Merke Premium Single:</b> 3.000 · 3.500 · 3.900 <br><b>Merke Premium Duo:</b> endet auf <b>49</b> → 5.749 · 5.949</div>
+    <div class="tip"><b>Merke Multi:</b> von „bis 35 m²“ auf „35–60 m²“ meist <b style="white-space:nowrap">+200 €</b> <br><b>Samsung:</b> Premium-Preis × 1,3 · immer „ca.“ sagen</div>
+  </div>
+  <div class="warn">* Premium 4er = 2 Duos (zwei Außengeräte), Preis = 2× Duo-Preis. Ein echtes 7000er-4er gibt es nicht.</div>
+</div>
+
+<div class="box">
+  <h2>Zusatzkosten <small>immer vor der Bestellung ansprechen · rechnet der Monteur vor Ort ab</small></h2>
+  <div class="grid2">
+    <table>
+      <tr><td>Leitung je Innengerät</td><td class="num price">5 m inklusive</td></tr>
+      <tr><td>Jeder Meter Leitung mehr</td><td class="num price">50 €/m</td></tr>
+      <tr><td>Kondensatpumpe</td><td class="num price">250 €</td></tr>
+    </table>
+    <table>
+      <tr><td>Gerüst / Steiger</td><td class="num price">150–250 €</td></tr>
+      <tr><td>Zusätzliche Kernbohrung</td><td class="num price">50–150 €</td></tr>
+      <tr><td>Wand- oder Bodenhalterung</td><td class="num price">im Preis</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="foot">KlimaNEXT · interne Preisübersicht · Preise laut Verkäufer-Handbuch 10/2026 · Samsung-Werte gerundet</div>
+
+</body>
+</html>
