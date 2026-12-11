@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>KlimaNEXT – Lernkarte</title>
+<style>
+  @page { size: A4; margin: 11mm 11mm 11mm 11mm; }
+  :root {
+    --ink: #15191c; --muted: #5d6870; --line: #dfe4e7;
+    --red: #e3432d; --red-soft: #fdecea; --teal: #18788a; --teal-soft: #e8f4f6;
+    --green: #1f8a4c; --green-soft: #e8f5ed; --gold-soft: #fff6df; --gold: #9a6b00;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--ink); font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+         font-size: 8.8pt; line-height: 1.38; }
+  .sheet { break-after: page; }
+  .sheet:last-child { break-after: auto; }
+
+  .top { display: flex; justify-content: space-between; align-items: flex-end; background: var(--ink); color: #fff;
+         border-radius: 6px; padding: 9px 14px; margin-bottom: 9px; }
+  .top .brand { font-size: 17pt; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+  .top .brand span { color: var(--red); }
+  .top .t { font-size: 10.5pt; font-weight: 700; margin-top: 3px; }
+  .top .side { text-align: right; font-size: 7.6pt; color: #b9c2c7; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+  .top .side b { display: block; color: #fff; font-size: 12pt; letter-spacing: 0; text-transform: none; }
+
+  h2 { font-size: 9.4pt; margin: 0 0 5px; padding: 4px 8px; background: var(--ink); color: #fff; border-radius: 4px;
+       display: flex; justify-content: space-between; align-items: baseline; }
+  h2 small { font-weight: 500; color: #b9c2c7; font-size: 7.6pt; }
+  .box { break-inside: avoid; margin-bottom: 9px; }
+
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { border-bottom: 1px solid var(--line); padding: 3.5px 6px; text-align: left; vertical-align: middle; }
+  th { font-size: 7.2pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; background: #f4f6f7; }
+  td.num, th.num { text-align: right; }
+  td.price { font-weight: 700; font-size: 9.6pt; }
+  td.prem { color: var(--green); }
+  td.sam { color: var(--muted); font-weight: 600; }
+  tr.grp td { border-top: 2px solid var(--ink); }
+  td.rooms { font-weight: 800; }
+  td.rooms small { display: block; font-weight: 500; color: var(--muted); font-size: 7.4pt; }
+  .na { color: var(--muted); font-style: italic; font-weight: 500; font-size: 8pt; }
+
+  .tip { background: var(--gold-soft); border-left: 3px solid var(--gold); border-radius: 0 4px 4px 0; padding: 4px 8px; margin-top: 5px; font-size: 8.3pt; }
+  .tip b:first-child { color: var(--gold); }
+  .warn { background: var(--red-soft); border-left: 3px solid var(--red); border-radius: 0 4px 4px 0; padding: 4px 8px; margin-top: 5px; font-size: 8.3pt; }
+  .ok { background: var(--green-soft); border-left: 3px solid var(--green); border-radius: 0 4px 4px 0; padding: 4px 8px; margin-top: 5px; font-size: 8.3pt; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 10px; }
+
+  .say { border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 5px; padding: 5px 9px; margin-bottom: 6px; break-inside: avoid; }
+  .say .q { display: block; font-size: 7.2pt; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); font-weight: 700; margin-bottom: 1px; }
+  .say .a { font-weight: 600; }
+  .say .x { display: block; margin-top: 2px; font-size: 7.8pt; color: var(--red); font-weight: 600; }
+
+  .golden { background: var(--ink); color: #e9edef; border-radius: 6px; padding: 8px 12px; break-inside: avoid; }
+  .golden h3 { margin: 0 0 3px; font-size: 10pt; color: #fff; }
+  .golden .flow { font-weight: 800; color: #ff6a55; font-size: 9.6pt; margin: 3px 0; }
+  .golden .rule { color: #fff; font-weight: 700; }
+  .golden .ese { color: #b9c2c7; font-size: 7.8pt; margin-top: 3px; }
+
+  .big { font-size: 10pt; font-weight: 800; white-space: nowrap; }
+  ul { margin: 2px 0 0; padding-left: 15px; }
+  li { margin: 1px 0; }
+  .foot { font-size: 7pt; color: var(--muted); text-align: right; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== VORDERSEITE ===================== -->
+<section class="sheet">
+  <div class="top">
+    <div><div class="brand">Klima<span>NEXT</span></div><div class="t">Lernkarte: Preise &amp; Technik</div></div>
+    <div class="side">Vorderseite<b>Preise inkl. Montage &amp; MwSt.</b></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h2>KlimaNEXT (Eigenmarke) <small>günstigste Option · sofort verfügbar</small></h2>
+      <table>
+        <tr><th>Modell</th><th>Für</th><th>Leistung</th><th class="num">Preis</th></tr>
+        <tr><td>iCool 900S</td><td>1 Raum</td><td>2,6 kW</td><td class="num price">2.199 €</td></tr>
+        <tr><td>iCool 1200S</td><td>1 Raum</td><td>3,4 kW</td><td class="num price">2.499 €</td></tr>
+        <tr><td>iCool 1800S</td><td>1 Raum</td><td>5,3 kW</td><td class="num price">3.099 €</td></tr>
+        <tr><td>iCool 1800X</td><td>2 Räume (Duo)</td><td>2× 2,6 kW</td><td class="num price">4.199 €</td></tr>
+      </table>
+      <div class="tip"><b>Merke:</b> Alle KlimaNEXT-Preise enden auf <b>99</b>.</div>
+      <div class="warn"><b>Nur Single &amp; Duo.</b> 3 Räume → Duo + Single · 4 Räume → 2 Duos · <b>nicht förderfähig</b></div>
+    </div>
+
+    <div class="box">
+      <h2>Raumgröße → Leistung</h2>
+      <table>
+        <tr><th>Raumgröße</th><th class="num">Leistung</th></tr>
+        <tr><td>bis 35 m²</td><td class="num big">2,6 kW</td></tr>
+        <tr><td>bis 60 m²</td><td class="num big">3,5 / 3,6 kW</td></tr>
+        <tr><td>60–110 m²</td><td class="num big">5,0 kW</td></tr>
+      </table>
+      <div class="tip"><b>Eine Stufe größer</b> bei: Decke über 3 m (nach Volumen rechnen) · großen offenen Räumen · viel Glas · Küche · Dachschräge. <b>Im Zweifel größer.</b></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>Bosch · Basis = 3200i / 5000M (nicht förderfähig) · Premium = 7000i / 7000M (förderfähig) <small>Samsung = Premium + 30 %</small></h2>
+    <table>
+      <tr><th>Räume</th><th>Raumgröße</th><th>Geräte</th><th class="num">Basis</th><th class="num">Premium 7000</th><th class="num">Samsung (ca.)</th></tr>
+      <tr class="grp"><td class="rooms" rowspan="3">1 Raum<small>Single</small></td><td>bis 35 m²</td><td>1× 2,6 kW</td><td class="num price">2.650 €</td><td class="num price prem">3.000 €</td><td class="num sam">3.900 €</td></tr>
+      <tr><td>35–60 m²</td><td>1× 3,6 kW</td><td class="num price">2.850 €</td><td class="num price prem">3.500 €</td><td class="num sam">4.550 €</td></tr>
+      <tr><td>60–110 m²</td><td>1× 5,0 kW</td><td class="num price">3.300 €</td><td class="num price prem">3.900 €</td><td class="num sam">5.070 €</td></tr>
+      <tr class="grp"><td class="rooms" rowspan="3">2 Räume<small>Duo</small></td><td>bis 35 m²</td><td>2× 2,6 kW</td><td class="num price">5.100 €</td><td class="num price prem">5.749 €</td><td class="num sam">7.470 €</td></tr>
+      <tr><td>35–60 m²</td><td>2× 3,6 kW</td><td class="num price">5.300 €</td><td class="num price prem">5.949 €</td><td class="num sam">7.730 €</td></tr>
+      <tr><td>60–110 m²</td><td>2× 5,0 kW</td><td colspan="3" class="num na">auf Anfrage (Technik) – kein Listenpreis</td></tr>
+      <tr class="grp"><td class="rooms" rowspan="3">3 Räume<small>Trio</small></td><td>bis 35 m²</td><td>3× 2,6 kW</td><td class="num price">7.350 €</td><td class="num price prem">8.000 €</td><td class="num sam">10.400 €</td></tr>
+      <tr><td>35–60 m²</td><td>3× 3,6 kW</td><td class="num price">7.550 €</td><td class="num price prem">8.200 €</td><td class="num sam">10.660 €</td></tr>
+      <tr><td>60–110 m²</td><td>3× 5,0 kW</td><td colspan="3" class="num na">auf Anfrage (Technik) – kein Listenpreis</td></tr>
+      <tr class="grp"><td class="rooms" rowspan="2">4 Räume<small>4er</small></td><td>bis 35 m²</td><td>4× 2,6 kW</td><td class="num price">9.650 €</td><td class="num price prem">11.498 €*</td><td class="num sam">14.950 €</td></tr>
+      <tr><td>35–60 m²</td><td>4× 3,6 kW</td><td class="num price">10.000 €</td><td class="num price prem">11.898 €*</td><td class="num sam">15.470 €</td></tr>
+    </table>
+    <div class="grid3">
+      <div class="tip"><b>Merke Premium Single:</b> 3.000 · 3.500 · 3.900</div>
+      <div class="tip"><b>Merke Premium Duo:</b> endet auf <b>49</b> → 5.749 · 5.949</div>
+      <div class="tip"><b>Merke Multi:</b> von „bis 35“ auf „35–60“ meist <b>+200 €</b></div>
+    </div>
+    <div class="grid2">
+      <div class="warn">* <b>Premium 4er = 2 Duos</b> (zwei Außengeräte). Ein echtes 7000er-4er gibt es nicht. Basis 5000M gibt es als echtes 4er.</div>
+      <div class="warn"><b>Samsung</b> nur auf Wunsch, immer „<b>ca.</b>“ sagen (Premium × 1,3). <b>Nie anbieten:</b> Mitsubishi, Daikin.</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h2>Zusatzkosten <small>immer VORHER ansprechen</small></h2>
+      <table>
+        <tr><td>Leitung je Innengerät</td><td class="num price">5 m inklusive</td></tr>
+        <tr><td>Jeder Meter mehr</td><td class="num price">50 €/m</td></tr>
+        <tr><td>Kondensatpumpe (wenn kein Gefälle)</td><td class="num price">250 €</td></tr>
+        <tr><td>Gerüst / Steiger</td><td class="num price">150–250 €</td></tr>
+        <tr><td>Zusätzliche Kernbohrung</td><td class="num price">50–150 €</td></tr>
+      </table>
+      <div class="tip"><b>Ohne Gerüst:</b> Außengerät bis <b>3,50 m</b> · Leitungen bis <b>5,00 m</b> Höhe</div>
+      <div class="warn"><b>Dachmontage:</b> abraten. Wenn nötig, beauftragt der Kunde vorher einen Dachdecker.</div>
+    </div>
+    <div class="box">
+      <h2>Strom · Garantie · Grundsätze</h2>
+      <div class="ok" style="margin-top:0"><b>Ab 3 Innengeräten:</b> eigene Leitung <b>3× 2,5 mm² NYM, 16 A, mit FI</b>. Die legt der <b>Elektriker des Kunden</b> vorher, wir schließen an. Bis 2 Innengeräte reicht meist eine Steckdose am Außengerät.</div>
+      <table style="margin-top:5px">
+        <tr><td>Garantie Gerät</td><td class="num price">3 Jahre</td></tr>
+        <tr><td>Garantie Gerät mit jährlicher Wartung durch uns</td><td class="num price">5 Jahre</td></tr>
+        <tr><td>Gewährleistung Einbau</td><td class="num price">5 Jahre</td></tr>
+      </table>
+      <div class="tip"><b>Erst montieren, dann zahlen.</b> Alles online, keine Besichtigung → bei Unklarheit Fotos und Raumgrößen anfordern.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RÜCKSEITE ===================== -->
+<section class="sheet">
+  <div class="top">
+    <div><div class="brand">Klima<span>NEXT</span></div><div class="t">Lernkarte: Förderung &amp; Sätze</div></div>
+    <div class="side">Rückseite<b>Auswendig lernen</b></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h2>Pflichtfragen in jedem Gespräch</h2>
+      <ul>
+        <li><b>Wie viele Räume, wie groß (m²)?</b> Ohne Größe kein Angebot.</li>
+        <li><b>Ist das Haus älter als 5 Jahre?</b></li>
+        <li><b>Wurde schon einmal eine Wärmepumpe gefördert?</b></li>
+        <li><b>Mehrere Räume:</b> Liegen sie auf <b>derselben Hausseite</b>? Ja → Multisplit · Nein → Duo + Single / 2× Single / 2× Duo</li>
+      </ul>
+      <div class="ok"><b>Beide Förderfragen erfüllt</b> → Bosch 7000 · <b>Nicht erfüllt</b> → KlimaNEXT oder Bosch 3200/5000</div>
+    </div>
+    <div class="box">
+      <h2>Förder-Sätze <small>nur für Anträge in diesem Jahr!</small></h2>
+      <table>
+        <tr><td class="big">30 %</td><td>Basis: Haus älter als 5 Jahre, keine zuvor geförderte Wärmepumpe</td></tr>
+        <tr><td class="big">50 %</td><td>Heizungstausch: Die Klima ersetzt die bisherige Heizung</td></tr>
+        <tr><td class="big">60 %</td><td>Zu versteuerndes Haushaltseinkommen unter 40.000 €/Jahr</td></tr>
+        <tr><td class="big">bis 70 %</td><td>Kombination der Boni</td></tr>
+      </table>
+      <div class="warn"><b>Ab Januar deutlich weniger.</b> Jetzt dein stärkstes Argument.</div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>Die wichtigsten Sätze <small>so sagst du es dem Kunden</small></h2>
+    <div class="grid2">
+      <div>
+        <div class="say"><span class="q">„Und wenn die Förderung abgelehnt wird?“</span><span class="a">„Dann wird Ihre Bestellung kostenfrei aufgehoben. Wir buchen den Auftrag erst ein, wenn die Förderung genehmigt ist.“</span></div>
+        <div class="say"><span class="q">Kein Risiko: die 4 Punkte</span><span class="a">① Wir schicken die Unterlagen, Ausfüllen dauert 2 Minuten · ② Den Antrag stellt der offizielle Bosch-Energieberater · ③ Eingebucht wird erst nach Genehmigung, sonst kostenfrei aufgehoben · ④ Bezahlt wird erst nach dem Einbau</span><span class="x">Merksatz: Unterlagen · Berater · Genehmigung · Einbau</span></div>
+        <div class="say"><span class="q">„Man muss doch zu 65 % damit heizen?“</span><span class="a">„Das hört man oft, stimmt aber nicht. Die 65-%-Regel gilt nur für Luft-Wasser-Wärmepumpen. Für unsere Klimageräte reicht: Haus älter als 5 Jahre und noch keine geförderte Wärmepumpe.“</span></div>
+        <div class="say"><span class="q">„Haben Sie Mitsubishi / Daikin?“</span><span class="a">„Die führen wir nicht. Ich kann Ihnen Bosch empfehlen, oder auf Wunsch Samsung als Premium-Variante.“</span></div>
+      </div>
+      <div>
+        <div class="say"><span class="q">„Ist der Preis fix?“</span><span class="a">„Ihr Angebot basiert auf Ihren Angaben und enthält Gerät und Montage. Sollten vor Ort zusätzliche Arbeiten nötig sein, besprechen wir das mit Ihnen, bevor Kosten entstehen.“</span><span class="x">Nie „Festpreis“ sagen · keine Preisgarantie versprechen</span></div>
+        <div class="say"><span class="q">„Ich muss darüber nachdenken.“</span><span class="a">„Natürlich. Darf ich Sie kurz fragen, worüber Sie noch nachdenken möchten?“</span><span class="x">Meist: Preis · unsicher bei der Anlage · Partner</span></div>
+        <div class="say"><span class="q">„Schicken Sie mir die Infos nochmal.“</span><span class="a">„Was genau möchten Sie noch einmal haben – das Angebot, die technischen Infos oder die Details zur Montage?“ … „Wann darf ich mich dazu noch einmal bei Ihnen melden?“</span><span class="x">Nie mit „Melden Sie sich einfach“ auflegen</span></div>
+        <div class="say"><span class="q">Trio: Stromleitung</span><span class="a">„Bei drei Räumen braucht die Anlage einen eigenen Stromanschluss. Den legt Ihr Elektriker vorher, wir schließen dann an.“</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="golden">
+    <h3>Goldene Regel</h3>
+    <div class="flow">Zuhören → Verstehen → Konkretisieren → Einwand lösen → Abschluss fragen</div>
+    <div class="rule">„Nicht argumentieren, bevor du den tatsächlichen Grund kennst.“</div>
+    <div class="ese">Eselsbrücke: Ohren → Kopf → Lupe → Werkzeug → Hand reichen</div>
+  </div>
+  <div class="foot">KlimaNEXT · interne Lernkarte · Preise laut Verkäufer-Handbuch 10/2026, Förderung laut Leitfaden 11/2026</div>
+</section>
+
+</body>
+</html>
