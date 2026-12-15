@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>KlimaNEXT – Spickzettel Gesprächsablauf</title>
+<style>
+@page { size: A4; margin: 9mm 10mm; }
+:root { --ink:#15191c; --muted:#5d6870; --line:#dfe4e7; --red:#e3432d; --red-soft:#fdecea;
+        --teal:#18788a; --teal-soft:#e8f4f6; --green:#1f8a4c; --green-soft:#e8f5ed; --gold:#9a6b00; --gold-soft:#fff6df; }
+* { box-sizing:border-box; }
+html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body { margin:0; color:var(--ink); font-family:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif; font-size:8.9pt; line-height:1.33; }
+.top { display:flex; justify-content:space-between; align-items:center; background:var(--ink); color:#fff; border-radius:6px; padding:7px 13px; margin-bottom:7px; }
+.brand { font-size:15pt; font-weight:800; letter-spacing:-.02em; }
+.brand span { color:var(--red); }
+.top .t { font-size:12pt; font-weight:700; }
+.top .s { font-size:7.6pt; color:#b9c2c7; text-align:right; }
+.step { border:1px solid var(--line); border-radius:6px; margin-bottom:6px; break-inside:avoid; overflow:hidden; }
+.step > .h { display:flex; align-items:center; gap:8px; background:#f2f4f5; padding:4px 9px; font-weight:800; font-size:9.6pt; }
+.step > .h .n { background:var(--red); color:#fff; border-radius:4px; padding:1px 6px; font-size:8.4pt; }
+.step > .h .k { margin-left:auto; font-weight:600; font-size:7.8pt; color:var(--muted); }
+.step > .b { padding:5px 9px 6px; }
+.say { border-left:3px solid var(--red); padding:1px 0 1px 7px; margin:3px 0; }
+.say b, .br b, .card b { color:var(--red); }
+.cust { color:var(--teal); font-style:italic; font-weight:600; }
+.br { display:grid; gap:5px; grid-template-columns:repeat(var(--c,2),1fr); margin-top:4px; }
+.br > div { border:1px solid var(--line); border-radius:4px; overflow:hidden; font-size:8.4pt; }
+.br .if { background:var(--teal-soft); color:var(--teal); font-style:italic; font-weight:700; padding:3px 6px; }
+.br .then { padding:3px 6px 4px; border-top:2px solid var(--red); }
+.box { border-radius:4px; padding:4px 8px; margin-top:4px; font-size:8.4pt; }
+.box.g { background:var(--green-soft); border-left:3px solid var(--green); }
+.box.w { background:var(--red-soft); border-left:3px solid var(--red); }
+.box.y { background:var(--gold-soft); border-left:3px solid var(--gold); }
+.lbl { font-size:7pt; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); display:block; }
+.arrow { text-align:center; color:var(--red); font-weight:800; line-height:1; margin:-3px 0 3px; font-size:10pt; }
+.gold { background:var(--ink); color:#e9edef; border-radius:6px; padding:6px 12px; display:flex; gap:14px; align-items:center; break-inside:avoid; }
+.gold .f { color:#ff6a55; font-weight:800; }
+.gold .r { color:#fff; font-weight:700; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div><div class="brand">Klima<span>NEXT</span></div><div class="t">Spickzettel 1: Gesprächsablauf</div></div>
+  <div class="s">Eröffnung → Bedarf → Motivation → Angebot → <i>Einwände (Zettel 2)</i> → Abschluss</div>
+</div>
+
+<div class="step"><div class="h"><span class="n">1</span>Eröffnung<span class="k">Anzeige · Angebot · 2 Minuten</span></div><div class="b">
+  <div class="say">„Guten Tag Herr/Frau …, hier ist [Name] von KlimaNEXT. Sie hatten sich vor kurzem über unsere <b>Anzeige</b> gemeldet und bereits ein <b>Angebot</b> erhalten. Passt es gerade für <b>zwei Minuten</b>?“</div>
+  <div class="say">„Perfekt. Dann möchte ich kurz durchgehen, ob noch <b>Fragen</b> offen sind und ob die Lösung zu Ihren Vorstellungen <b>passt</b>. Dann schauen wir, wie wir am besten <b>weiter vorgehen</b>.“</div>
+</div></div>
+
+<div class="step"><div class="h"><span class="n">2</span>Bedarf &amp; Daten<span class="k">hauptsächlich · Größe · Lage · Förderung</span></div><div class="b">
+  <div class="say">„Was möchten Sie mit der Klimaanlage <b>hauptsächlich</b> klimatisieren?“</div>
+  <div class="br" style="--c:3">
+    <div><div class="if">„Das Schlafzimmer.“</div><div class="then">„Was ist <b>am wichtigsten</b>: angenehme <b>Temperatur</b>, möglichst <b>leise</b> oder etwas anderes?“</div></div>
+    <div><div class="if">„Mehrere Räume.“</div><div class="then">„Sollen die Räume <b>gleichzeitig</b> klimatisiert werden können?“</div></div>
+    <div><div class="if">„Das ganze Haus.“</div><div class="then">„Dann muss die Anlage passend <b>dimensioniert</b> sein. Wie <b>nutzen</b> Sie die Räume?“</div></div>
+  </div>
+  <div class="grid2" style="margin-top:4px">
+    <div class="box y"><span class="lbl">Raumdaten</span><b>Wie groß</b> sind die Räume (m²)? · Liegen sie auf <b>derselben Hausseite</b>?<br><i>Steht's im Angebot → nur bestätigen:</i> „Laut Angebot … m², passt das so?“</div>
+    <div class="box g"><span class="lbl">Förderung, wenn Thema</span>① Ist das Haus <b>älter als 5 Jahre</b>? ② Wurde schon eine <b>Wärmepumpe gefördert</b>?<br>Beide ok → <b>Bosch 7000</b>, 30–70 % · <b>nur Anträge dieses Jahr!</b></div>
+  </div>
+</div></div>
+
+<div class="step"><div class="h"><span class="n">3</span>Motivation<span class="k">Hauptgrund</span></div><div class="b">
+  <div class="say">„Was ist für Sie aktuell der <b>Hauptgrund</b>, warum Sie eine Klimaanlage möchten?“ <span style="color:var(--muted)">(schon genannt → kurz bestätigen)</span></div>
+  <div class="br" style="--c:4">
+    <div><div class="if">„Zu heiß.“</div><div class="then">„Welche <b>Räume</b> sind am stärksten betroffen?“</div></div>
+    <div><div class="if">„Vor allem nachts.“</div><div class="then">„Dann ist eine <b>leise</b> Lösung wichtig. Ist die <b>Lautstärke</b> entscheidend?“</div></div>
+    <div><div class="if">„Wir renovieren.“</div><div class="then">„Guter Zeitpunkt: Die <b>Installation</b> lässt sich in die <b>Renovierung</b> integrieren.“</div></div>
+    <div><div class="if">„Was Vernünftiges.“</div><div class="then">„Was ist wichtig: <b>Q</b>ualität, <b>E</b>nergieverbrauch, <b>L</b>autstärke, <b>O</b>ptik, <b>unkomplizierte</b> Installation?“</div></div>
+  </div>
+  <div class="box y">💡 Merk dir die Antwort, sie ist später dein <b>Argument</b> (leise · sparsam · Förderung).</div>
+</div></div>
+
+<div class="step"><div class="h"><span class="n">4</span>Das Angebot<span class="k">Ruhe · aufgefallen · Eindruck · PAUSE</span></div><div class="b">
+  <div class="say">„Hatten Sie Gelegenheit, sich das Angebot in <b>Ruhe</b> anzuschauen?“ → „Was ist Ihnen <b>aufgefallen</b>, oder <b>welche</b> Fragen sind noch <b>offen</b>?“</div>
+  <div class="say">„Wie ist Ihr <b>Eindruck</b> von unserem Angebot?“ → <b style="background:var(--red);color:#fff;padding:0 5px;border-radius:3px">PAUSE, Kunde reden lassen</b></div>
+  <div class="br" style="--c:2">
+    <div><div class="if">„Preis etwas hoch.“</div><div class="then">Nicht <b>rechtfertigen</b> → <b>Zettel 2, Einwand „Zu teuer“</b></div></div>
+    <div><div class="if">„Angebot ist gut.“</div><div class="then">„Das freut mich. Gibt es noch etwas, das Sie von einer <b>Entscheidung</b> abhält?“</div></div>
+  </div>
+</div></div>
+
+<div class="arrow">▼ Einwand? → Zettel 2 · Kein Einwand? → Abschluss ▼</div>
+
+<div class="step"><div class="h"><span class="n">5</span>Abschluss<span class="k">zusammenfassen · Abschlussfrage · konkret</span></div><div class="b">
+  <div class="say"><span class="lbl">Abschluss-Check</span>„Ich fasse kurz <b>zusammen</b>: Sie möchten [X Räume] klimatisieren, das Angebot liegt vor und passt zu Ihren <b>Vorstellungen</b>. Wenn wir noch [Punkt] <b>klären</b>, wäre die Umsetzung grundsätzlich <b>interessant</b>. Richtig?“ → „Dann klären wir diesen Punkt und legen den nächsten <b>Schritt</b> fest.“</div>
+  <div class="say"><span class="lbl">Zögert noch</span>„Was müsste noch <b>geklärt</b> oder <b>verändert</b> werden, damit Sie sagen: Ja, das machen wir mit KlimaNEXT?“ → „Wenn wir das <b>lösen</b>, spricht dann noch etwas <b>dagegen</b>?“</div>
+  <div class="say"><span class="lbl">Konkret</span>„Perfekt. Dann machen wir es <b>konkret</b>.“ → <b>T</b>ermin vereinbaren · <b>U</b>msetzung weitergeben · <b>A</b>uftrag fertig machen</div>
+  <div class="box w">📌 Immer mit konkreter <b>Handlung</b> enden: <b>Tag + Uhrzeit</b> („Freitag, 18 Uhr“). Nie „Melden Sie sich einfach“.</div>
+</div></div>
+
+<div class="gold"><span class="f">Zuhören → Verstehen → Konkretisieren → Einwand lösen → Abschluss fragen</span><span class="r">„Nicht argumentieren, bevor du den Grund kennst.“</span></div>
+
+</body>
+</html>

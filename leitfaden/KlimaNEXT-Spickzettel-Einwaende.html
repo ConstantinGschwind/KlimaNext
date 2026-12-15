@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>KlimaNEXT – Spickzettel Einwände</title>
+<style>
+@page { size: A4; margin: 9mm 10mm; }
+:root { --ink:#15191c; --muted:#5d6870; --line:#dfe4e7; --red:#e3432d; --red-soft:#fdecea;
+        --teal:#18788a; --teal-soft:#e8f4f6; --green:#1f8a4c; --green-soft:#e8f5ed; --gold:#9a6b00; --gold-soft:#fff6df; }
+* { box-sizing:border-box; }
+html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body { margin:0; color:var(--ink); font-family:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif; font-size:8.9pt; line-height:1.33; }
+.top { display:flex; justify-content:space-between; align-items:center; background:var(--ink); color:#fff; border-radius:6px; padding:7px 13px; margin-bottom:7px; }
+.brand { font-size:15pt; font-weight:800; letter-spacing:-.02em; }
+.brand span { color:var(--red); }
+.top .t { font-size:12pt; font-weight:700; }
+.top .s { font-size:7.6pt; color:#b9c2c7; text-align:right; }
+.step { border:1px solid var(--line); border-radius:6px; margin-bottom:6px; break-inside:avoid; overflow:hidden; }
+.step > .h { display:flex; align-items:center; gap:8px; background:#f2f4f5; padding:4px 9px; font-weight:800; font-size:9.6pt; }
+.step > .h .n { background:var(--red); color:#fff; border-radius:4px; padding:1px 6px; font-size:8.4pt; }
+.step > .h .k { margin-left:auto; font-weight:600; font-size:7.8pt; color:var(--muted); }
+.step > .b { padding:5px 9px 6px; }
+.say { border-left:3px solid var(--red); padding:1px 0 1px 7px; margin:3px 0; }
+.say b, .br b, .card b { color:var(--red); }
+.cust { color:var(--teal); font-style:italic; font-weight:600; }
+.br { display:grid; gap:5px; grid-template-columns:repeat(var(--c,2),1fr); margin-top:4px; }
+.br > div { border:1px solid var(--line); border-radius:4px; overflow:hidden; font-size:8.4pt; }
+.br .if { background:var(--teal-soft); color:var(--teal); font-style:italic; font-weight:700; padding:3px 6px; }
+.br .then { padding:3px 6px 4px; border-top:2px solid var(--red); }
+.box { border-radius:4px; padding:4px 8px; margin-top:4px; font-size:8.4pt; }
+.box.g { background:var(--green-soft); border-left:3px solid var(--green); }
+.box.w { background:var(--red-soft); border-left:3px solid var(--red); }
+.box.y { background:var(--gold-soft); border-left:3px solid var(--gold); }
+.lbl { font-size:7pt; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); display:block; }
+.arrow { text-align:center; color:var(--red); font-weight:800; line-height:1; margin:-3px 0 3px; font-size:10pt; }
+.gold { background:var(--ink); color:#e9edef; border-radius:6px; padding:6px 12px; display:flex; gap:14px; align-items:center; break-inside:avoid; }
+.gold .f { color:#ff6a55; font-weight:800; }
+.gold .r { color:#fff; font-weight:700; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+</style>
+</head>
+<body>
+<style>
+.cards { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.cards.four { grid-template-columns:repeat(4,1fr); }
+.card { border:1px solid var(--line); border-left:4px solid var(--red); border-radius:5px; padding:3px 7px 4px; break-inside:avoid; font-size:8pt; line-height:1.27; }
+.card .t { font-weight:800; font-size:9pt; margin-bottom:1px; }
+.card .t .n { color:var(--red); font-size:8pt; margin-right:4px; }
+.card .t .kw { float:right; font-weight:600; font-size:7.4pt; color:var(--muted); margin-top:2px; }
+.card .s { margin:1px 0; }
+.card .c { color:var(--teal); font-style:italic; font-weight:600; }
+.card .x { color:var(--red); font-weight:700; font-size:7.9pt; }
+.card.q { border-left-color:var(--teal); }
+.muster { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-bottom:6px; }
+.muster div { border-radius:5px; padding:4px 8px; font-size:8.4pt; background:#f2f4f5; }
+.muster div b { display:block; font-size:9pt; }
+h3 { font-size:8.4pt; margin:5px 0 3px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+</style>
+
+<div class="top">
+  <div><div class="brand">Klima<span>NEXT</span></div><div class="t">Spickzettel 2: Einwände</div></div>
+  <div class="s">Erst den echten Grund finden, dann lösen</div>
+</div>
+
+<div class="muster">
+  <div><b>① Verständnis zeigen</b>„Verstehe.“ · „Natürlich.“ · „Kein Problem.“</div>
+  <div><b>② Nachfragen</b>„Was genau …?“ · „Worüber …?“ · „Was hält Sie zurück?“</div>
+  <div><b>③ Bedingungsfrage</b>„<span style="color:var(--red);font-weight:800">Wenn</span> wir das lösen, wäre die Entscheidung möglich?“</div>
+</div>
+
+<div class="cards">
+  <div class="card"><div class="t"><span class="n">05</span>„Zu teuer.“<span class="kw">Budget · vorgestellt · außen vor</span></div>
+    <div class="s">„Verstehe. Ist es das <b>Budget</b>, oder haben Sie mit einem anderen <b>Preis</b> gerechnet?“</div>
+    <div class="s">„Was hatten Sie sich ungefähr <b>vorgestellt</b>?“</div>
+    <div class="s">„Preis <b>außen vor</b>: Passt die <b>Lösung</b> grundsätzlich?“ → „Dann ist der Preis der <b>entscheidende</b> Punkt.“</div>
+    <div class="s">„<b>Wenn</b> wir eine Lösung für Ihr <b>Budget</b> finden, wäre die Entscheidung <b>möglich</b>?“</div>
+    <div class="x">Lösung: Förderung (Eigenanteil) · KlimaNEXT (Bosch-Partnerschaft, leiser als 5000er, Einbau in 5–10 Tagen)</div></div>
+
+  <div class="card"><div class="t"><span class="n">06</span>„Muss nachdenken.“<span class="kw">worüber · L-G-M</span></div>
+    <div class="s">„Natürlich. Darf ich fragen, <b>worüber</b> Sie noch nachdenken möchten?“</div>
+    <div class="s"><span class="c">Preis:</span> „Wenn der Preis <b>passen</b> würde, wäre die Entscheidung <b>getroffen</b>?“</div>
+    <div class="s"><span class="c">Anlage:</span> „Was macht Sie <b>unsicher</b>? <b>L</b>eistung, <b>G</b>röße, <b>M</b>arke?“</div>
+    <div class="s"><span class="c">Partner:</span> „Was ist Ihrem Partner besonders <b>wichtig</b>?“ → 07</div></div>
+
+  <div class="card"><div class="t"><span class="n">07</span>„Mit Partner sprechen.“<span class="kw">gemeinsam · P-O-L-E-I</span></div>
+    <div class="s">„Natürlich. Das sollten Sie <b>gemeinsam</b> entscheiden.“</div>
+    <div class="s">„Was wäre Ihrem Partner wichtig: <b>P</b>reis, <b>O</b>ptik, <b>L</b>autstärke, <b>E</b>nergieverbrauch, <b>I</b>nstallation?“</div>
+    <div class="s">„Dann gehen wir genau diese <b>Punkte</b> gemeinsam durch.“</div>
+    <div class="s">„Gern legen wir den nächsten <b>Termin</b> so, dass Ihr Partner <b>dabei</b> ist.“</div></div>
+
+  <div class="card"><div class="t"><span class="n">08</span>„Infos nochmal schicken.“<span class="kw">Angebot · Technik · Montage</span></div>
+    <div class="s">„Sehr gern. Was genau: das <b>Angebot</b>, die <b>technischen</b> Infos oder die Details zur <b>Montage</b>?“</div>
+    <div class="s">„Dann schicke ich Ihnen genau das, was noch fehlt.“</div>
+    <div class="s">✅ „<b>Wann</b> darf ich mich dazu wieder <b>melden</b>?“</div>
+    <div class="x">❌ Nie „Melden Sie sich einfach“</div></div>
+
+  <div class="card"><div class="t"><span class="n">09</span>„Noch nicht entscheiden.“<span class="kw">zurückhält · passieren</span></div>
+    <div class="s">„Kein Problem. Was hält Sie momentan noch <b>zurück</b>?“</div>
+    <div class="s"><span class="c">Brauche ich das?</span> „Was <b>spricht</b> noch dagegen?“</div>
+    <div class="s"><span class="c">Erst Sommer abwarten:</span> „Was müsste <b>passieren</b>, damit Sie sagen: jetzt?“</div>
+    <div class="x">Ziel: den Kaufzeitpunkt finden</div></div>
+
+  <div class="card"><div class="t"><span class="n">10</span>„Erst später.“<span class="kw">vorbereitet · Kontakt · Zeitpunkt</span></div>
+    <div class="s">„Kein Problem, dann müssen Sie heute keine <b>Entscheidung</b> treffen.“</div>
+    <div class="s">„Möchten Sie trotzdem alles <b>vorbereitet</b> haben, damit Sie Lösung und <b>Budget</b> kennen?“</div>
+    <div class="s">„Dann halten wir den <b>Kontakt</b> und sprechen zum passenden <b>Zeitpunkt</b>.“ → Datum!</div>
+    <div class="x">Tipp: Die Anlage kann auch heizen</div></div>
+
+  <div class="card"><div class="t"><span class="n">11</span>„Ich bin Mieter.“<span class="kw">Zustimmung · Vermieter</span></div>
+    <div class="s">„Kein Problem. Wichtig ist nur die <b>Zustimmung</b> Ihres <b>Vermieters</b> vor der Installation.“</div>
+    <div class="s">„Wir geben Ihnen die <b>Informationen</b>, damit Sie das mit ihm <b>besprechen</b> können.“</div></div>
+
+  <div class="card"><div class="t"><span class="n">12</span>„Wir sind eine WEG.“<span class="kw">Zustimmung · Planung</span></div>
+    <div class="s">„Dann klären wir vorher die <b>Zustimmung</b> der <b>Eigentümergemeinschaft</b>.“</div>
+    <div class="s">„Die <b>Planung</b> können wir trotzdem schon vorbereiten. Dann haben Sie alles für die <b>Abstimmung</b>.“</div></div>
+
+  <div class="card"><div class="t"><span class="n">13</span>„Angst vor der Montage.“<span class="kw">professionell · baulich</span></div>
+    <div class="s">„Verständlich. Deshalb wird die Installation <b>professionell</b> geplant und durchgeführt.“</div>
+    <div class="s">„Um <b>Komponenten</b> und <b>technische</b> Umsetzung müssen Sie sich nicht kümmern.“</div>
+    <div class="s">„Gibt es eine <b>bauliche</b> Situation, die Ihnen <b>Sorgen</b> macht?“</div>
+    <div class="x">Gedämmte Fassade → Bodenhalterung (im Preis)</div></div>
+
+  <div class="card"><div class="t"><span class="n">14</span>„Was ist bei der Montage drin?“<span class="kw">konkret · Leistungen</span></div>
+    <div class="s">„Gehen wir Ihr <b>konkretes</b> Angebot durch. Dann sehen Sie, welche <b>Leistungen</b> enthalten sind und was wir vor der <b>Umsetzung</b> noch klären.“</div>
+    <div class="x">❌ Nichts pauschal versprechen</div></div>
+
+  <div class="card"><div class="t"><span class="n">15</span>„Ist der Preis fix?“<span class="kw">Angaben · besprochen</span></div>
+    <div class="s">„Ihr Angebot basiert auf Ihren <b>Angaben</b> und <b>Voraussetzungen</b>.</div>
+    <div class="s">Ergeben sich vor Ort besondere <b>Gegebenheiten</b> oder zusätzliche <b>Arbeiten</b>, wird das <b>besprochen</b>, bevor Kosten entstehen.“</div>
+    <div class="x">❌ Nie „Festpreis“ · keine Preisgarantie</div></div>
+
+  <div class="card"><div class="t"><span class="n">16</span>„Noch nicht bereit.“<span class="kw">drängen · fehlt · sinnvoll</span></div>
+    <div class="s">„Völlig in Ordnung, ich möchte Sie nicht <b>drängen</b>.“</div>
+    <div class="s">„Ich möchte nur verstehen, was Ihnen noch <b>fehlt</b>.“</div>
+    <div class="s">„Was wäre der nächste <b>sinnvolle</b> Schritt?“</div></div>
+</div>
+
+<h3>Häufige Kundenfragen</h3>
+<div class="cards four">
+  <div class="card q"><div class="t">„Und wenn die Förderung abgelehnt wird?“</div>
+    <div class="s">„Da kann ich Sie beruhigen: Dann wird Ihre Bestellung <b>kostenfrei aufgehoben</b>. Wir buchen erst nach <b>Genehmigung</b> ein, bezahlt wird nach dem <b>Einbau</b>.“</div>
+    <div class="x">U-B-G-E: Unterlagen (2 Min.) · Bosch-Berater · Genehmigung · Einbau</div></div>
+  <div class="card q"><div class="t">„Man muss doch zu 65 % heizen?“</div>
+    <div class="s">„Das stimmt nicht. Die 65-%-Regel gilt nur für <b>Luft-Wasser-Wärmepumpen</b>. Bei uns reicht: Haus <b>älter als 5 Jahre</b> und keine <b>geförderte Wärmepumpe</b>.“</div></div>
+  <div class="card q"><div class="t">„Haben Sie Daikin / Mitsubishi?“</div>
+    <div class="s">„Die führen wir nicht. Ich empfehle Ihnen <b>Bosch</b>, oder auf Wunsch <b>Samsung</b> als Premium-Variante.“</div></div>
+  <div class="card q"><div class="t">„Was kann noch dazukommen?“</div>
+    <div class="s"><b>5 m Leitung inklusive</b>, danach 50 €/m · Pumpe 250 € (nur ohne Gefälle) · Gerüst 150–250 € (ab 3,50 m) · Kernbohrung 50–150 €. Der Monteur prüft das und <b>bespricht es vorher</b>.</div></div>
+</div>
+
+</body>
+</html>
