@@ -25,88 +25,122 @@ header .leg { font-size:7.8pt; color:#555; }
 .opts > div:first-child { border-left:none; }
 .opts .k { display:block; color:#666; font-style:italic; margin-bottom:1px; }
 .foot { margin-top:6px; border-top:2px solid #111; padding-top:4px; font-size:8.4pt; }
-body { font-size:8.7pt; line-height:1.32; }
-.row { padding:4px 0; }
-.ln { margin-bottom:2px; }
+header { border-bottom:2px solid #e3432d; }
+header h1 span { color:#e3432d; }
+.lab { color:#111; }
+.lab .num { color:#e3432d; margin-right:3px; }
+.k, .cu { color:#18788a !important; }
+.opts { border-color:#cfe3e7; }
+.opts > div { border-left-color:#cfe3e7; }
+.opts .k { background:#eef6f7; margin:-3px -6px 3px; padding:2px 6px; font-weight:600; }
+.foot { border-top-color:#e3432d; }
 </style>
 </head>
 <body>
-<header><h1>KlimaNEXT · Einwände</h1><span class="leg"><b>Fett = immer sagen</b> · normal = je nach Kundenantwort · <i>kursiv = Kunde</i></span></header>
-<p class="ln note" style="margin:2px 0 3px">Muster: Verständnis zeigen → nachfragen (echten Grund finden) → Bedingungsfrage „Wenn wir das lösen, …?“</p>
+<style>
+@page { size: A4; margin: 7mm 9mm; }
+body { font-size:7.9pt; line-height:1.27; }
+.cards { display:grid; grid-template-columns:1fr 1fr; gap:4px 6px; }
+.card { border:1px solid #d6d6d6; border-left:3px solid #e3432d; border-radius:4px; padding:3px 7px 4px; break-inside:avoid; }
+.card .t { font-weight:800; font-size:8.8pt; margin-bottom:1px; }
+.card .t .n { color:#e3432d; margin-right:4px; }
+.card p { margin:0 0 1px; }
+.card .o { display:grid; grid-template-columns:repeat(var(--c,2),1fr); gap:0; border:1px solid #cfe3e7; border-radius:3px; margin:2px 0; }
+.card .o > div { padding:2px 5px 3px; border-left:1px solid #cfe3e7; }
+.card .o > div:first-child { border-left:none; }
+.card .o .k { display:block; color:#18788a; font-style:italic; font-weight:600; background:#eef6f7; margin:-2px -5px 2px; padding:1px 5px; }
+.card .nt { color:#666; font-size:7.6pt; }
+.card .cu { color:#18788a; font-style:italic; }
+.card.q { border-left-color:#18788a; }
+h3 { font-size:8pt; letter-spacing:.08em; text-transform:uppercase; color:#666; margin:5px 0 3px; }
+.muster { font-size:8.2pt; color:#444; margin:2px 0 5px; }
+.muster b { color:#111; }
+</style>
+<header><h1>Klima<span>NEXT</span> · Einwände</h1><span class="leg"><b>Fett = immer sagen</b> · normal = je nach Kundenantwort · <i>kursiv = Kunde</i></span></header>
+<p class="muster">Muster: <b>Verständnis zeigen</b> → <b>nachfragen</b> (echten Grund finden) → <b>Bedingungsfrage</b> „Wenn wir das lösen, …?“</p>
 
-<div class="row"><div class="lab">Zu teuer</div><div>
-  <p class="ln"><b>„Verstehe. Ist es grundsätzlich das Budget, das Sie sich gesetzt haben, oder haben Sie mit einem anderen Preis gerechnet?“ · „Darf ich fragen, was Sie sich preislich ungefähr vorgestellt hatten?“</b></p>
-  <p class="ln"><b>„Und wenn wir den Preis einmal außen vor lassen: Passt die angebotene Lösung grundsätzlich zu dem, was Sie suchen?“ · „Dann ist der Preis momentan der entscheidende Punkt. Wenn wir eine passende Lösung für Ihr Budget finden, wäre die Entscheidung grundsätzlich möglich?“</b></p>
-  <p class="ln note">Lösungen: Förderung (Eigenanteil nennen) · KlimaNEXT: Bosch-Partnerschaft, leiser als die 5000er, Einbau in 5–10 Tagen</p>
-</div></div>
+<div class="cards">
+<div class="card"><div class="t"><span class="n">05</span>„Zu teuer.“</div>
+  <p><b>„Verstehe. Ist es grundsätzlich das Budget, das Sie sich gesetzt haben, oder haben Sie mit einem anderen Preis gerechnet?“</b></p>
+  <p><b>„Darf ich fragen, was Sie sich preislich ungefähr vorgestellt hatten?“</b></p>
+  <p><b>„Und wenn wir den Preis außen vor lassen: Passt die angebotene Lösung grundsätzlich zu dem, was Sie suchen?“</b></p>
+  <p><b>„Dann ist der Preis der entscheidende Punkt. Wenn wir eine passende Lösung für Ihr Budget finden, wäre die Entscheidung grundsätzlich möglich?“</b></p>
+  <p class="nt">Lösungen: Förderung (Eigenanteil nennen) · KlimaNEXT: Bosch-Partnerschaft, leiser als 5000er, Einbau in 5–10 Tagen</p></div>
 
-<div class="row"><div class="lab">Muss nach­denken</div><div>
-  <p class="ln"><b>„Natürlich. Darf ich Sie kurz fragen, worüber Sie noch nachdenken möchten?“</b></p>
-  <div class="opts" style="--c:3">
-    <div><span class="k">„Über den Preis.“</span>„Wenn der Preis passen würde, wäre die Entscheidung grundsätzlich getroffen?“</div>
-    <div><span class="k">„Unsicher bei der Anlage.“</span>„Was genau macht Sie unsicher? Die Leistung, die Größe, die Marke?“</div>
-    <div><span class="k">„Mit meinem Partner sprechen.“</span>„Was ist Ihrem Partner bei der Entscheidung besonders wichtig?“</div>
+<div class="card"><div class="t"><span class="n">06</span>„Muss nachdenken.“</div>
+  <p><b>„Natürlich. Darf ich Sie kurz fragen, worüber Sie noch nachdenken möchten?“</b></p>
+  <div class="o" style="--c:3">
+    <div><span class="k">„Preis.“</span>„Wenn der Preis passen würde, wäre die Entscheidung grundsätzlich getroffen?“</div>
+    <div><span class="k">„Die Anlage.“</span>„Was genau macht Sie unsicher? Die Leistung, die Größe, die Marke?“</div>
+    <div><span class="k">„Partner.“</span>„Was ist Ihrem Partner bei der Entscheidung besonders wichtig?“ → 07</div>
+  </div></div>
+
+<div class="card"><div class="t"><span class="n">07</span>„Mit Partner sprechen.“</div>
+  <p><b>„Natürlich. Das sollten Sie gemeinsam entscheiden.“</b></p>
+  <p><b>„Was wäre Ihrem Partner besonders wichtig: Preis, Optik, Lautstärke, Energieverbrauch oder die Installation?“</b></p>
+  <p><b>„Dann können wir genau diese Punkte noch einmal gemeinsam durchgehen.“</b></p>
+  <p>„Wenn es einfacher ist, legen wir den nächsten kurzen Termin so, dass Ihr Partner dabei sein kann.“</p></div>
+
+<div class="card"><div class="t"><span class="n">08</span>„Infos nochmal schicken.“</div>
+  <p><b>„Sehr gerne. Was genau möchten Sie noch einmal haben: das Angebot, die technischen Informationen oder die Details zur Montage?“</b></p>
+  <p><b>„Dann schicke ich Ihnen genau die Informationen, die noch fehlen.“</b></p>
+  <p><b>„Wann darf ich mich dazu noch einmal bei Ihnen melden?“</b></p>
+  <p class="nt">Nie „Melden Sie sich einfach“.</p></div>
+
+<div class="card"><div class="t"><span class="n">09</span>„Noch nicht entscheiden.“</div>
+  <p><b>„Kein Problem. Darf ich fragen, was Sie momentan noch zurückhält?“</b></p>
+  <div class="o" style="--c:2">
+    <div><span class="k">„Brauche ich das?“</span>„Verstehe. Was spricht für Sie momentan noch dagegen?“</div>
+    <div><span class="k">„Erst Sommer abwarten.“</span>„Was müsste passieren, damit Sie sagen: Jetzt möchte ich eine Klimaanlage?“</div>
   </div>
-</div></div>
+  <p class="nt">Ziel: den Kaufzeitpunkt finden.</p></div>
 
-<div class="row"><div class="lab">Mit Partner sprechen</div><div>
-  <p class="ln"><b>„Natürlich. Das sollten Sie gemeinsam entscheiden. Was wäre Ihrem Partner besonders wichtig: Preis, Optik, Lautstärke, Energieverbrauch oder die Installation?“ · „Dann können wir genau diese Punkte gemeinsam durchgehen.“</b></p>
-  <p class="ln">„Wenn es einfacher ist, legen wir den nächsten kurzen Termin so, dass Ihr Partner dabei sein kann.“</p>
-</div></div>
+<div class="card"><div class="t"><span class="n">10</span>„Erst später.“</div>
+  <p><b>„Kein Problem. Dann müssen Sie heute auch keine Entscheidung treffen.“</b></p>
+  <p><b>„Möchten Sie trotzdem schon alles vorbereitet haben, damit Sie wissen, welche Lösung passt und welches Budget Sie einplanen müssen?“</b></p>
+  <p><b>„Perfekt. Dann halten wir den Kontakt und sprechen zum passenden Zeitpunkt noch einmal.“</b></p>
+  <p class="nt">Datum festmachen. Tipp: Die Anlage kann auch heizen.</p></div>
 
-<div class="row"><div class="lab">Infos schicken</div><div>
-  <p class="ln"><b>„Sehr gerne. Was genau möchten Sie noch einmal haben: das Angebot, die technischen Informationen oder die Details zur Montage?“ · „Dann schicke ich Ihnen genau die Informationen, die noch fehlen.“</b></p>
-  <p class="ln"><b>„Wann darf ich mich dazu noch einmal bei Ihnen melden?“</b> Nie „Melden Sie sich einfach“.</p>
-</div></div>
+<div class="card"><div class="t"><span class="n">11</span>„Ich bin Mieter.“</div>
+  <p><b>„Kein Problem. Wichtig ist nur, dass Sie vor der Installation die notwendige Zustimmung Ihres Vermieters einholen.“</b></p>
+  <p><b>„Wir geben Ihnen gerne die Informationen zur geplanten Anlage, damit Sie das mit Ihrem Vermieter besprechen können.“</b></p></div>
 
-<div class="row"><div class="lab">Noch nicht ent­scheiden</div><div>
-  <p class="ln"><b>„Kein Problem. Darf ich fragen, was Sie momentan noch zurückhält?“</b></p>
-  <div class="opts" style="--c:2">
-    <div><span class="k">„Brauche ich das überhaupt?“</span>„Verstehe. Was spricht für Sie momentan noch dagegen?“</div>
-    <div><span class="k">„Erst den Sommer abwarten.“</span>„Was müsste passieren, damit Sie sagen: Jetzt möchte ich eine Klimaanlage?“</div>
-  </div>
-</div></div>
+<div class="card"><div class="t"><span class="n">12</span>„Wir sind eine WEG.“</div>
+  <p><b>„Dann sollte vor der Installation geklärt werden, welche Zustimmung innerhalb der Eigentümergemeinschaft erforderlich ist.“</b></p>
+  <p><b>„Die Planung können wir trotzdem schon vorbereiten. Dann haben Sie alle Informationen für die Abstimmung.“</b></p></div>
 
-<div class="row"><div class="lab">Erst später</div><div>
-  <p class="ln"><b>„Kein Problem. Dann müssen Sie heute auch keine Entscheidung treffen. Möchten Sie trotzdem schon einmal alles vorbereitet haben, damit Sie wissen, welche Lösung passt und welches Budget Sie einplanen müssen?“</b></p>
-  <p class="ln"><b>„Perfekt. Dann halten wir den Kontakt und sprechen zum passenden Zeitpunkt noch einmal.“</b> <span class="note">Datum festmachen. Tipp: Die Anlage kann auch heizen.</span></p>
-</div></div>
+<div class="card"><div class="t"><span class="n">13</span>„Angst vor der Montage.“</div>
+  <p><b>„Das ist verständlich. Gerade deshalb wird die Installation professionell geplant und durchgeführt.“</b></p>
+  <p><b>„Sie müssen sich nicht darum kümmern, welche Komponenten benötigt werden oder wie die Anlage technisch umgesetzt wird.“</b></p>
+  <p><b>„Gibt es eine bestimmte bauliche Situation, wegen der Sie sich Sorgen machen?“</b></p>
+  <p class="nt">Gedämmte Fassade → Bodenhalterung, im Preis inklusive.</p></div>
 
-<div class="row"><div class="lab">Mieter / WEG</div><div>
-  <p class="ln"><b>„Kein Problem. Wichtig ist nur, dass Sie vor der Installation die Zustimmung Ihres Vermieters / der Eigentümergemeinschaft einholen.“</b></p>
-  <p class="ln"><b>„Wir können die Planung schon vorbereiten und geben Ihnen die Informationen, die Sie dafür brauchen.“</b></p>
-</div></div>
+<div class="card"><div class="t"><span class="n">14</span>„Was ist bei der Montage enthalten?“</div>
+  <p><b>„Lassen Sie uns das anhand Ihres konkreten Angebots durchgehen. Dann sehen Sie genau, welche Leistungen enthalten sind und was wir vor der Umsetzung noch klären müssen.“</b></p>
+  <p class="nt">Nichts pauschal versprechen.</p></div>
 
-<div class="row"><div class="lab">Angst vor Montage</div><div>
-  <p class="ln"><b>„Das ist verständlich. Gerade deshalb wird die Installation professionell geplant und durchgeführt. Sie müssen sich nicht darum kümmern, welche Komponenten benötigt werden oder wie die Anlage technisch umgesetzt wird.“</b></p>
-  <p class="ln"><b>„Gibt es bei Ihnen eine bestimmte bauliche Situation, wegen der Sie sich Sorgen machen?“</b> <span class="note">Gedämmte Fassade → Bodenhalterung, im Preis inklusive.</span></p>
-</div></div>
+<div class="card"><div class="t"><span class="n">15</span>„Ist der Preis fix?“</div>
+  <p><b>„Ihr Angebot basiert auf den Angaben und Voraussetzungen, die bei der Erstellung berücksichtigt wurden.“</b></p>
+  <p><b>„Sollten sich vor Ort besondere Gegebenheiten oder zusätzliche Arbeiten ergeben, wird das natürlich besprochen, bevor zusätzliche Kosten entstehen.“</b></p>
+  <p><span class="cu">Fragt nach Zusatzkosten:</span> 5 m Leitung inklusive, danach 50 €/m · Pumpe 250 € (nur ohne Gefälle) · Gerüst 150–250 € (ab 3,50 m) · Kernbohrung 50–150 €</p>
+  <p class="nt">Nie „Festpreis“.</p></div>
 
-<div class="row"><div class="lab">Was ist enthalten?</div><div>
-  <p class="ln"><b>„Lassen Sie uns das anhand Ihres konkreten Angebots durchgehen. Dann sehen Sie genau, welche Leistungen enthalten sind und was wir vor der Umsetzung noch klären müssen.“</b> <span class="note">Nichts pauschal versprechen.</span></p>
-</div></div>
+<div class="card"><div class="t"><span class="n">16</span>„Noch nicht bereit.“</div>
+  <p><b>„Völlig in Ordnung. Mir geht es nicht darum, Sie zu einer Entscheidung zu drängen.“</b></p>
+  <p><b>„Ich möchte nur verstehen, was Ihnen für eine Entscheidung noch fehlt.“</b></p>
+  <p><b>„Was wäre für Sie der nächste sinnvolle Schritt?“</b></p></div>
+</div>
 
-<div class="row"><div class="lab">Preis fix?</div><div>
-  <p class="ln"><b>„Ihr Angebot basiert auf den Angaben und Voraussetzungen, die bei der Erstellung berücksichtigt wurden. Sollten sich vor Ort besondere Gegebenheiten oder zusätzliche Arbeiten ergeben, wird das natürlich besprochen, bevor zusätzliche Kosten entstehen.“</b> <span class="note">Nie „Festpreis“.</span></p>
-  <p class="ln"><span class="cu">Fragt nach Zusatzkosten:</span> 5 m Leitung inklusive, danach 50 €/m · Pumpe 250 € nur ohne Gefälle · Gerüst 150–250 € ab 3,50 m · Kernbohrung 50–150 €</p>
-</div></div>
-
-<div class="row"><div class="lab">Noch nicht bereit</div><div>
-  <p class="ln"><b>„Völlig in Ordnung. Mir geht es nicht darum, Sie zu drängen. Ich möchte nur verstehen, was Ihnen für eine Entscheidung noch fehlt. Was wäre für Sie der nächste sinnvolle Schritt?“</b></p>
-</div></div>
-
-<div class="row"><div class="lab">Förderung abgelehnt?</div><div>
-  <p class="ln"><b>„Da kann ich Sie beruhigen: Dann wird Ihre Bestellung kostenfrei aufgehoben. Wir buchen den Auftrag erst ein, wenn die Förderung genehmigt ist, und bezahlt wird erst nach dem Einbau.“</b></p>
-  <p class="ln">„Die Unterlagen schicken wir Ihnen, das Ausfüllen dauert 2 Minuten. Den Antrag stellt der Bosch-Energieberater.“</p>
-</div></div>
-
-<div class="row"><div class="lab">65 % heizen?</div><div>
-  <p class="ln"><b>„Das stimmt nicht. Die 65-%-Regel gilt nur für Luft-Wasser-Wärmepumpen. Bei uns reicht: Ihr Haus ist älter als 5 Jahre und Sie hatten noch keine geförderte Wärmepumpe.“</b></p>
-</div></div>
-
-<div class="row"><div class="lab">Daikin?</div><div>
-  <p class="ln"><b>„Die führen wir nicht. Ich kann Ihnen Bosch empfehlen, oder auf Wunsch Samsung als Premium-Variante.“</b></p>
-</div></div>
+<h3>Häufige Kundenfragen</h3>
+<div class="cards" style="grid-template-columns:1fr 1fr 1fr">
+<div class="card q"><div class="t">„Förderung abgelehnt?“</div>
+  <p><b>„Da kann ich Sie beruhigen: Dann wird Ihre Bestellung kostenfrei aufgehoben. Wir buchen erst nach Genehmigung ein, bezahlt wird nach dem Einbau.“</b></p>
+  <p>„Ausfüllen dauert 2 Minuten, den Antrag stellt der Bosch-Energieberater.“</p></div>
+<div class="card q"><div class="t">„Muss man zu 65 % heizen?“</div>
+  <p><b>„Das stimmt nicht. Die 65-%-Regel gilt nur für Luft-Wasser-Wärmepumpen. Bei uns reicht: Haus älter als 5 Jahre und keine geförderte Wärmepumpe.“</b></p></div>
+<div class="card q"><div class="t">„Haben Sie Daikin?“</div>
+  <p><b>„Die führen wir nicht. Ich kann Ihnen Bosch empfehlen, oder auf Wunsch Samsung als Premium-Variante.“</b></p></div>
+</div>
 
 </body>
 </html>
